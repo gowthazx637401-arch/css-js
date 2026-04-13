@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator | Assignment</title>
+    
+    <style>
+        /* Basic Setup and Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container & Card Design */
+        .calculator-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Layout & Flexbox for Form Alignment */
+        .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* Input Types (Number) */
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+        }
+
+        /* Button Hover Effects */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Result Display Box */
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #eef2f7;
+            border-radius: 5px;
+            display: none; /* Hidden until calculation */
+        }
+
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .val {
+            font-weight: bold;
+            color: #222;
+        }
+
+        #gradeText {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h2>Grade Calculator</h2>
+        
+        <form id="gradeForm">
+            <div class="input-group">
+                <label for="sub1">Subject 1 Marks:</label>
+                <input type="number" id="sub1" min="0" max="100" placeholder="0-100" required>
+            </div>
+
+            <div class="input-group">
+                <label for="sub2">Subject 2 Marks:</label>
+                <input type="number" id="sub2" min="0" max="100" placeholder="0-100" required>
+            </div>
+
+            <div class="input-group">
+                <label for="sub3">Subject 3 Marks:</label>
+                <input type="number" id="sub3" min="0" max="100" placeholder="0-100" required>
+            </div>
+
+            <button type="button" onclick="processGrades()">Calculate Grade</button>
+        </form>
+
+        <div id="results" class="result-box">
+            <div class="result-line">
+                <span>Total:</span>
+                <span id="totalVal" class="val">0</span>
+            </div>
+            <div class="result-line">
+                <span>Average:</span>
+                <span id="avgVal" class="val">0%</span>
+            </div>
+            <div class="result-line">
+                <span>Grade:</span>
+                <span id="gradeText" class="val">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function processGrades() {
+            // Variable Declaration (const)
+            const m1 = parseFloat(document.getElementById('sub1').value);
+            const m2 = parseFloat(document.getElementById('sub2').value);
+            const m3 = parseFloat(document.getElementById('sub3').value);
+
+            // Basic Validation
+            if (isNaN(m1) || isNaN(m2) || isNaN(m3)) {
+                alert("Please enter valid marks for all fields.");
+                return;
+            }
+
+            // Core Functionality: Arithmetic Operators
+            const total = m1 + m2 + m3;
+            const average = total / 3;
+
+            let grade = "";
+            let gradeColor = "";
+
+            // Control Flow: Conditional Statements (based on assignment image)
+            if (average >= 90) {
+                grade = "A";
+                gradeColor = "#28a745"; // Green
+            } else if (average >= 75) {
+                grade = "B";
+                gradeColor = "#17a2b8"; // Cyan
+            } else if (average >= 60) {
+                grade = "C";
+                gradeColor = "#ffc107"; // Yellow
+            } else if (average >= 40) {
+                grade = "D";
+                gradeColor = "#fd7e14"; // Orange
+            } else {
+                grade = "Fail";
+                gradeColor = "#dc3545"; // Red
+            }
+
+            // Display Output
+            const resultDiv = document.getElementById('results');
+            resultDiv.style.display = "block";
+            
+            document.getElementById('totalVal').innerText = total;
+            document.getElementById('avgVal').innerText = average.toFixed(2) + "%";
+            
+            const gradeSpan = document.getElementById('gradeText');
+            gradeSpan.innerText = grade;
+            gradeSpan.style.color = gradeColor;
+        }
+    </script>
+</body>
+</html>
